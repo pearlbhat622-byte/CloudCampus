@@ -1,0 +1,12 @@
+.git
+.gitignore
+.vscode
+
+config/local_env.php
+config/database.php
+
+*.log
+*.tmp
+
+node_modules
+vendor
