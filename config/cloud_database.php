@@ -14,6 +14,12 @@ $database = getenv('DB_NAME') ?: 'postgres';
 $username = getenv('DB_USER');
 $password = getenv('DB_PASSWORD');
 
+// Temporary diagnostic
+error_log("DB_HOST: " . (!empty($host) ? "SET" : "MISSING"));
+error_log("DB_USER: " . (!empty($username) ? "SET" : "MISSING"));
+error_log("DB_PASSWORD: " . (!empty($password) ? "SET" : "MISSING"));
+error_log("DB_PORT: " . (!empty(getenv('DB_PORT')) ? "SET" : "MISSING"));
+
 if (!$host || !$username || !$password) {
     die("Database configuration is incomplete.");
 }
