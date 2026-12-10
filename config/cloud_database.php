@@ -12,6 +12,9 @@ $host = getenv('DB_HOST');
 $port = getenv('DB_PORT') ?: '5432';
 $database = getenv('DB_NAME') ?: 'postgres';
 $username = getenv('DB_USER');
+error_log("DB_USER LENGTH: " . strlen($username));
+error_log("DB_USER PREFIX: " . substr($username, 0, 9));
+error_log("DB_USER HAS DOT: " . (strpos($username, '.') !== false ? "YES" : "NO"));
 $password = getenv('DB_PASSWORD');
 
 // Temporary diagnostic
