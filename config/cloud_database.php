@@ -29,9 +29,7 @@ if (!$host || !$username || !$password) {
 
 try {
 
-   $projectRef = substr($username, strlen('postgres.'));
-
-$dsn = "pgsql:host=$host;port=$port;dbname=$database;sslmode=require;options='reference=$projectRef'";
+   $dsn = "pgsql:host=$host;port=$port;dbname=$database;sslmode=require";
 
     $cloud_conn = new PDO( $dsn,$username,$password,
         [
