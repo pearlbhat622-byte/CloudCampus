@@ -29,10 +29,11 @@ if (!$host || !$username || !$password) {
 
 try {
 
-    $cloud_conn = new PDO(
-        "pgsql:host=$host;port=$port;dbname=$database;sslmode=require",
-        $username,
-        $password,
+   $projectRef = substr($username, strlen('postgres.'));
+
+$dsn = "pgsql:host=$host;port=$port;dbname=$database;sslmode=require;options='reference=$projectRef'";
+
+    $cloud_conn = new PDO( $dsn,$username,$password,
         [
             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
